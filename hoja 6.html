@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070610">
+<title>En mi mente</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #070610;
+    color: white;
+    font-family: Georgia, serif;
+}
+
+.escena {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 42%, #33213e 0%, transparent 52%),
+        radial-gradient(ellipse at 15% 80%, #28152f 0%, transparent 48%),
+        radial-gradient(ellipse at 90% 15%, #17264a 0%, transparent 45%),
+        linear-gradient(145deg, #090814, #11101f 48%, #080914);
+}
+
+/* NEBULOSAS */
+
+.nebulosa {
+    position: absolute;
+    width: 65vw;
+    height: 55vw;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .23;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.nebulosa.rosa {
+    background: #a33e82;
+    left: -25%;
+    top: 5%;
+    animation: deriva 18s ease-in-out infinite alternate;
+}
+
+.nebulosa.azul {
+    background: #4555a9;
+    right: -25%;
+    bottom: -15%;
+    animation: deriva 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes deriva {
+    from { transform: translate(0, 0) scale(.85); }
+    to { transform: translate(12%, -8%) scale(1.2); }
+}
+
+/* LUZ CENTRAL */
+
+.luz-central {
+    position: absolute;
+    width: min(80vw, 750px);
+    aspect-ratio: 1;
+    left: 50%;
+    top: 43%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(255, 143, 204, .15),
+        rgba(172, 111, 218, .07) 40%,
+        transparent 70%);
+    filter: blur(20px);
+    animation: luzRespira 6s ease-in-out infinite alternate;
+}
+
+@keyframes luzRespira {
+    from { opacity: .45; transform: translate(-50%, -50%) scale(.85); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+}
+
+/* ESTRELLAS */
+
+#estrellas, #polvo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.estrella {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px 2px rgba(255,255,255,.5);
+    animation: estrellaBrilla var(--tiempo) ease-in-out infinite alternate;
+}
+
+@keyframes estrellaBrilla {
+    from { opacity: .12; transform: scale(.55); }
+    to { opacity: .95; transform: scale(1.55); }
+}
+
+.polvo {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffd9ee;
+    box-shadow: 0 0 9px 2px rgba(255, 173, 224, .5);
+    animation: polvoFlota var(--tiempo) ease-in-out infinite alternate;
+}
+
+@keyframes polvoFlota {
+    from {
+        opacity: .05;
+        transform: translate3d(0, 10px, 0) scale(.5);
+    }
+    to {
+        opacity: .8;
+        transform: translate3d(12px, -18px, 0) scale(1.2);
+    }
+}
+
+/* LLUVIA DE CORAZONES */
+
+#lluvia {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.corazon {
+    position: absolute;
+    top: -15vh;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    opacity: 0;
+    animation: caer var(--duration) linear var(--delay) infinite;
+    will-change: transform, opacity;
+}
+
+.corazon-interior {
+    width: 100%;
+    height: 100%;
+    animation: balancear var(--sway) ease-in-out infinite alternate;
+    transform-origin: center;
+}
+
+.corazon svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 var(--glow) var(--color));
+}
+
+.corazon .base {
+    fill: var(--color);
+    stroke: var(--borde);
+    stroke-width: 1.5;
+}
+
+.corazon .brillo {
+    fill: url(#reflejo);
+    opacity: .42;
+}
+
+.corazon .destello-corazon {
+    fill: white;
+    opacity: .8;
+}
+
+@keyframes caer {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -15vh, 0) rotate(var(--rotacion));
+    }
+    8% { opacity: var(--opacidad); }
+    45% {
+        transform: translate3d(var(--curva1), 48vh, 0)
+                   rotate(calc(var(--rotacion) + 90deg));
+    }
+    90% { opacity: var(--opacidad); }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--curva2), 120vh, 0)
+                   rotate(calc(var(--rotacion) + 220deg));
+    }
+}
+
+@keyframes balancear {
+    from { transform: translateX(-9px) rotate(-13deg) scale(.94); }
+    to { transform: translateX(9px) rotate(13deg) scale(1.06); }
+}
+
+/* CORAZONES GRANDES QUE CRUZAN EL CIELO */
+
+.corazon-flotante {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    left: var(--x);
+    top: var(--y);
+    opacity: 0;
+    z-index: 3;
+    animation: flotar var(--duration) ease-in-out infinite;
+}
+
+.corazon-flotante svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 15px var(--color));
+}
+
+.corazon-flotante path {
+    fill: var(--color);
+    stroke: rgba(255,255,255,.65);
+    stroke-width: 1.5;
+}
+
+@keyframes flotar {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(20px) scale(.75) rotate(-12deg);
+    }
+    20%, 80% { opacity: var(--opacidad); }
+    50% {
+        opacity: var(--opacidad);
+        transform: translateY(-35px) scale(1.08) rotate(12deg);
+    }
+}
+
+/* ESTRELLAS FUGACES */
+
+.fugaz {
+    position: absolute;
+    width: 180px;
+    height: 2px;
+    border-radius: 50%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255,255,255,.9),
+        #ffc2e0);
+    box-shadow: 0 0 12px #ffc1e2;
+    opacity: 0;
+    z-index: 2;
+    transform: rotate(-35deg);
+    animation: estrellaFugaz 6s ease-in-out infinite;
+}
+
+.fugaz.uno {
+    top: 18%;
+    left: -25%;
+    animation-delay: 2s;
+}
+
+.fugaz.dos {
+    top: 60%;
+    left: -25%;
+    animation-delay: 7s;
+    transform: rotate(-25deg) scale(.7);
+}
+
+.fugaz.tres {
+    top: 38%;
+    left: -25%;
+    animation-delay: 11s;
+    transform: rotate(-40deg) scale(.5);
+}
+
+@keyframes estrellaFugaz {
+    0%, 65% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+    70% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translate(140vw, 60vh) rotate(-35deg);
+    }
+}
+
+/* DESTELLOS CRUZADOS */
+
+.destello {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 12px 4px #ffc5e5, 0 0 30px 8px rgba(255, 136, 204, .35);
+    z-index: 3;
+    animation: destellar 3.5s ease-in-out infinite;
+}
+
+.destello::before, .destello::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(transparent, white, transparent);
+    border-radius: 50%;
+}
+
+.destello::before { width: 1px; height: 32px; }
+
+.destello::after {
+    width: 32px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, white, transparent);
+}
+
+@keyframes destellar {
+    0%, 100% { opacity: .12; transform: scale(.5) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.35) rotate(45deg); }
+}
+
+/* FRASE */
+
+.frase {
+    position: absolute;
+    z-index: 8;
+    width: 92%;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: clamp(27px, 4.2vw, 43px);
+    line-height: 1.85;
+    letter-spacing: 1px;
+    color: #fff3f8;
+    text-shadow:
+        0 0 12px rgba(255, 190, 220, .6),
+        0 0 35px rgba(194, 139, 255, .35);
+}
+
+.frase span {
+    display: block;
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.linea1 {
+    animation: aparecerTexto 2s ease forwards;
+    animation-delay: 2s;
+}
+
+.linea2 {
+    animation: aparecerTexto 2s ease forwards;
+    animation-delay: 4.2s;
+}
+
+.linea3 {
+    animation: aparecerTexto 2s ease forwards;
+    animation-delay: 6.4s;
+}
+
+@keyframes aparecerTexto {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subrayado {
+    height: 1px;
+    width: 0;
+    margin: 20px auto 0;
+    background: linear-gradient(90deg,
+        transparent,
+        #ffb9d9,
+        white,
+        #ffb9d9,
+        transparent);
+    box-shadow: 0 0 14px #ffb9d9;
+    animation: extender 2s ease forwards;
+    animation-delay: 8.2s;
+}
+
+@keyframes extender {
+    to { width: min(230px, 55vw); }
+}
+
+/* BOTÓN DE NAVEGACIÓN */
+
+.boton-continuar {
+    position: fixed;
+    right: 25px;
+    bottom: 30px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 13px 25px;
+    color: #fff0fa;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 190, 220, .7);
+    border-radius: 30px;
+    background: rgba(35, 22, 48, .88);
+    box-shadow: 0 0 18px rgba(255, 143, 204, .2);
+    opacity: 1;
+    visibility: visible;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+.boton-continuar:hover {
+    background: rgba(91, 43, 83, .95);
+    box-shadow: 0 0 24px rgba(255, 170, 220, .4);
+    transform: translateY(-3px);
+}
+
+.boton-continuar:active {
+    transform: scale(.96);
+}
+
+/* AJUSTES PARA CELULARES */
+
+@media (max-width: 600px) {
+    .escena {
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .nebulosa {
+        width: 95vw;
+        height: 85vw;
+        filter: blur(70px);
+    }
+
+    .luz-central {
+        width: 110vw;
+        top: 43%;
+    }
+
+    .frase {
+        width: 94%;
+        font-size: clamp(23px, 6vw, 34px);
+        line-height: 1.8;
+        letter-spacing: .3px;
+        top: 48%;
+    }
+
+    .fugaz {
+        width: 130px;
+    }
+
+    .corazon-flotante {
+        max-width: 42px;
+        max-height: 42px;
+    }
+
+    .boton-continuar {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        min-height: 44px;
+        padding: 11px 19px;
+        font-size: 14px;
+        background: rgba(35, 22, 48, .95);
+    }
+}
+
+/* TELÉFONOS PEQUEÑOS */
+
+@media (max-width: 380px) {
+    .frase {
+        font-size: 23px;
+        line-height: 1.7;
+    }
+
+    .subrayado {
+        margin-top: 14px;
+    }
+}
+
+/* PANTALLAS BAJAS */
+
+@media (max-height: 650px) {
+    .frase {
+        top: 46%;
+        line-height: 1.6;
+    }
+
+    .subrayado {
+        margin-top: 12px;
+    }
+}
+
+/* CELULARES EN HORIZONTAL */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .frase {
+        top: 45%;
+        font-size: clamp(19px, 3vw, 28px);
+        line-height: 1.5;
+    }
+
+    .subrayado {
+        margin-top: 8px;
+    }
+
+    .boton-continuar {
+        right: 12px;
+        bottom: 10px;
+        min-height: 38px;
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="escena">
+
+    <div class="nebulosa rosa"></div>
+    <div class="nebulosa azul"></div>
+    <div class="luz-central"></div>
+
+    <div id="estrellas"></div>
+    <div id="polvo"></div>
+    <div id="lluvia"></div>
+    <div id="flotantes"></div>
+
+    <div class="fugaz uno"></div>
+    <div class="fugaz dos"></div>
+    <div class="fugaz tres"></div>
+
+    <div class="destello" style="top:15%;left:19%;animation-delay:1s"></div>
+    <div class="destello" style="top:26%;left:83%;animation-delay:2.5s"></div>
+    <div class="destello" style="top:73%;left:13%;animation-delay:1.8s"></div>
+    <div class="destello" style="top:79%;left:87%;animation-delay:3s"></div>
+    <div class="destello" style="top:12%;left:58%;animation-delay:2s"></div>
+    <div class="destello" style="top:88%;left:43%;animation-delay:4s"></div>
+
+    <div class="frase">
+        <span class="linea1">Si no estamos de frente</span>
+        <span class="linea2">Te veo de reojo</span>
+        <span class="linea3">En mi mente</span>
+        <div class="subrayado"></div>
+    </div>
+
+</div>
+
+<!-- BOTÓN FUERA DE LA ESCENA -->
+<a href="hoja 7.html" class="boton-continuar">Continuar →</a>
+
+<script>
+const colores = [
+    { base: "#ff477e", borde: "#ffc0d7" },
+    { base: "#ff82b4", borde: "#ffe0ed" },
+    { base: "#d95b9e", borde: "#ffc3e2" },
+    { base: "#b78aff", borde: "#e7d4ff" },
+    { base: "#ed4c63", borde: "#ffb0bd" },
+    { base: "#f6a9d0", borde: "#fff0fa" },
+    { base: "#f4d5eb", borde: "#ffffff" },
+    { base: "#aa75e8", borde: "#e5c9ff" },
+    { base: "#ff5f9e", borde: "#ffd1e4" },
+    { base: "#e5a3ff", borde: "#fff0ff" }
+];
+
+const svgCorazon = `
+<svg viewBox="0 0 100 90" aria-hidden="true">
+    <defs>
+        <linearGradient id="reflejo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+            <stop offset="45%" stop-color="#ffffff" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+    </defs>
+    <path class="base" d="
+        M 50 84
+        C 40 74 4 49 4 26
+        C 4 4 31 -7 50 15
+        C 69 -7 96 4 96 26
+        C 96 49 60 74 50 84 Z"/>
+    <path class="brillo" d="
+        M 50 84
+        C 40 74 4 49 4 26
+        C 4 4 31 -7 50 15
+        C 69 -7 96 4 96 26
+        C 96 49 60 74 50 84 Z"/>
+    <ellipse class="destello-corazon" cx="28" cy="20" rx="8" ry="3"
+        transform="rotate(-35 28 20)"/>
+</svg>
+`;
+
+// ESTRELLAS
+const estrellas = document.getElementById("estrellas");
+
+for (let i = 0; i < 125; i++) {
+    const e = document.createElement("div");
+    e.className = "estrella";
+    const size = Math.random() * 2.5 + .5;
+
+    e.style.width = size + "px";
+    e.style.height = size + "px";
+    e.style.left = Math.random() * 100 + "%";
+    e.style.top = Math.random() * 100 + "%";
+    e.style.setProperty("--tiempo", (2 + Math.random() * 5) + "s");
+    e.style.animationDelay = Math.random() * 6 + "s";
+
+    estrellas.appendChild(e);
+}
+
+// POLVO LUMINOSO
+const polvo = document.getElementById("polvo");
+
+for (let i = 0; i < 65; i++) {
+    const p = document.createElement("div");
+    p.className = "polvo";
+
+    const size = Math.random() * 3 + 1;
+    p.style.width = size + "px";
+    p.style.height = size + "px";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.top = Math.random() * 100 + "%";
+    p.style.setProperty("--tiempo", (3 + Math.random() * 6) + "s");
+    p.style.animationDelay = Math.random() * 6 + "s";
+
+    polvo.appendChild(p);
+}
+
+// LLUVIA PRINCIPAL
+const lluvia = document.getElementById("lluvia");
+
+for (let i = 0; i < 58; i++) {
+    const color = colores[Math.floor(Math.random() * colores.length)];
+    const size = 12 + Math.random() * 33;
+    const h = document.createElement("div");
+    const inner = document.createElement("div");
+
+    h.className = "corazon";
+    inner.className = "corazon-interior";
+
+    h.style.setProperty("--x", Math.random() * 100 + "%");
+    h.style.setProperty("--size", size + "px");
+    h.style.setProperty("--color", color.base);
+    h.style.setProperty("--borde", color.borde);
+    h.style.setProperty("--duration", (8 + Math.random() * 11) + "s");
+    h.style.setProperty("--delay", (-Math.random() * 19) + "s");
+    h.style.setProperty("--sway", (2.5 + Math.random() * 4) + "s");
+    h.style.setProperty("--glow", (5 + Math.random() * 13) + "px");
+    h.style.setProperty("--opacidad", (.38 + Math.random() * .58).toFixed(2));
+    h.style.setProperty("--rotacion", (Math.random() * 80 - 40) + "deg");
+    h.style.setProperty("--curva1", (Math.random() * 110 - 55) + "px");
+    h.style.setProperty("--curva2", (Math.random() * 180 - 90) + "px");
+
+    inner.innerHTML = svgCorazon;
+    h.appendChild(inner);
+    lluvia.appendChild(h);
+}
+
+// CORAZONES GRANDES QUE FLOTAN EN EL FONDO
+const flotantes = document.getElementById("flotantes");
+
+for (let i = 0; i < 12; i++) {
+    const color = colores[Math.floor(Math.random() * colores.length)];
+    const h = document.createElement("div");
+
+    h.className = "corazon-flotante";
+    h.innerHTML = svgCorazon;
+
+    h.style.setProperty("--x", Math.random() * 95 + "%");
+    h.style.setProperty("--y", (10 + Math.random() * 75) + "%");
+    h.style.setProperty("--size", (24 + Math.random() * 45) + "px");
+    h.style.setProperty("--color", color.base);
+    h.style.setProperty("--duration", (7 + Math.random() * 8) + "s");
+    h.style.setProperty("--opacidad", (.18 + Math.random() * .3).toFixed(2));
+    h.style.animationDelay = (-Math.random() * 12) + "s";
+
+    flotantes.appendChild(h);
+}
+</script>
+
+</body>
+</html>

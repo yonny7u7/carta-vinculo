@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro futuro</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #080b19;
+    font-family: Georgia, serif;
+}
+
+.escena {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #080d20 0%,
+        #17203a 45%,
+        #593c50 75%,
+        #d18b70 100%
+    );
+    animation: amanecer 12s ease forwards;
+}
+
+@keyframes amanecer {
+    0%, 35% {
+        filter: brightness(.55);
+    }
+    100% {
+        filter: brightness(1.12);
+    }
+}
+
+/* CIELO */
+
+.resplandor {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    left: 50%;
+    bottom: -480px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255,190,133,.65),
+        rgba(231,131,116,.22) 40%,
+        transparent 70%
+    );
+    filter: blur(25px);
+    animation: luzAmanecer 10s ease forwards;
+}
+
+@keyframes luzAmanecer {
+    from {
+        opacity: .05;
+        transform: translate(-50%, 100px) scale(.6);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -40px) scale(1.2);
+    }
+}
+
+/* ESTRELLAS */
+
+#estrellas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.estrella {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff3d1;
+    box-shadow: 0 0 8px #ffe7b4;
+    animation: titilar 2s ease-in-out infinite alternate;
+}
+
+@keyframes titilar {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* SOL */
+
+.sol {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    left: 50%;
+    bottom: 19%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle at 40% 35%,
+        #fff3cb,
+        #ffd09a 45%,
+        #f5a078 75%
+    );
+    box-shadow:
+        0 0 35px #ffc18f,
+        0 0 100px rgba(255,171,121,.65),
+        0 0 190px rgba(255,145,115,.4);
+    opacity: 0;
+    animation: salirSol 8s ease forwards;
+    animation-delay: 3s;
+    z-index: 2;
+}
+
+@keyframes salirSol {
+    0% {
+        opacity: 0;
+        bottom: 5%;
+        transform: translateX(-50%) scale(.55);
+    }
+    100% {
+        opacity: 1;
+        bottom: 19%;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+/* HORIZONTE Y MONTAÑAS */
+
+.montanas {
+    position: absolute;
+    width: 120%;
+    height: 34%;
+    left: -10%;
+    bottom: 12%;
+    background: #27263a;
+    clip-path: polygon(
+        0 100%, 0 58%, 12% 35%, 24% 65%,
+        39% 20%, 53% 63%, 69% 28%,
+        83% 59%, 100% 24%, 100% 100%
+    );
+    z-index: 3;
+    opacity: .85;
+}
+
+.montanas2 {
+    position: absolute;
+    width: 120%;
+    height: 25%;
+    left: -10%;
+    bottom: 10%;
+    background: #493449;
+    clip-path: polygon(
+        0 100%, 0 65%, 20% 35%, 35% 75%,
+        54% 30%, 72% 68%, 88% 32%,
+        100% 60%, 100% 100%
+    );
+    z-index: 4;
+}
+
+/* TERRENO */
+
+.suelo {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 19%;
+    background: linear-gradient(
+        to bottom,
+        #393044,
+        #151725
+    );
+    z-index: 5;
+}
+
+.brilloSuelo {
+    position: absolute;
+    bottom: 17%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255,190,142,.4);
+    box-shadow: 0 0 25px 8px rgba(255,174,128,.3);
+    z-index: 6;
+}
+
+/* CASA */
+
+.casa {
+    position: absolute;
+    width: 120px;
+    height: 105px;
+    bottom: 18%;
+    left: 50%;
+    transform: translateX(-50%) scale(.6);
+    opacity: 0;
+    z-index: 7;
+    animation: aparecerCasa 2s ease forwards;
+    animation-delay: 7s;
+}
+
+@keyframes aparecerCasa {
+    to {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+.techo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 65px;
+    background: #382735;
+    clip-path: polygon(50% 0, 100% 75%, 0 75%);
+    filter: drop-shadow(0 0 8px rgba(255,190,130,.3));
+}
+
+.pared {
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    width: 90px;
+    height: 60px;
+    background: #b98570;
+    border: 2px solid #e5b18d;
+}
+
+.ventana {
+    position: absolute;
+    top: 17px;
+    left: 28px;
+    width: 20px;
+    height: 23px;
+    background: #ffe0a0;
+    box-shadow: 0 0 15px #ffc77c;
+}
+
+.ventana2 {
+    position: absolute;
+    top: 17px;
+    right: 28px;
+    width: 20px;
+    height: 23px;
+    background: #ffe0a0;
+    box-shadow: 0 0 15px #ffc77c;
+}
+
+.puerta {
+    position: absolute;
+    bottom: 0;
+    left: 49px;
+    width: 23px;
+    height: 38px;
+    background: #493044;
+}
+
+/* RELOJ DE ARENA */
+
+.relojArena {
+    position: absolute;
+    width: 95px;
+    height: 145px;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    opacity: 0;
+    animation: relojAparece 1.8s ease forwards;
+}
+
+@keyframes relojAparece {
+    from { opacity: 0; transform: translate(-50%, -20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.cristal {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 0 12px rgba(255,204,138,.45));
+}
+
+.marco {
+    position: absolute;
+    width: 85px;
+    height: 8px;
+    left: 5px;
+    background: linear-gradient(90deg,#8f6548,#f1c18a,#8f6548);
+    border-radius: 5px;
+}
+
+.marco.arriba { top: 2px; }
+.marco.abajo { bottom: 2px; }
+
+.copa {
+    position: absolute;
+    left: 13px;
+    width: 69px;
+    height: 65px;
+    border: 2px solid rgba(255,221,173,.8);
+    background: rgba(255,219,170,.08);
+}
+
+.copa.arriba {
+    top: 9px;
+    clip-path: polygon(0 0,100% 0,55% 100%,45% 100%);
+    background: linear-gradient(
+        to bottom,
+        rgba(255,229,186,.25),
+        rgba(255,229,186,.03)
+    );
+}
+
+.copa.abajo {
+    bottom: 9px;
+    clip-path: polygon(45% 0,55% 0,100% 100%,0 100%);
+    background: linear-gradient(
+        to bottom,
+        rgba(255,229,186,.03),
+        rgba(255,229,186,.2)
+    );
+}
+
+.arenaSuperior {
+    position: absolute;
+    width: 43px;
+    height: 23px;
+    top: 13px;
+    left: 26px;
+    background: #f5c47d;
+    clip-path: polygon(0 0,100% 0,50% 100%);
+    animation: vaciarArena 6s linear forwards;
+    animation-delay: 1.5s;
+}
+
+.arenaInferior {
+    position: absolute;
+    width: 43px;
+    height: 0;
+    bottom: 13px;
+    left: 26px;
+    background: #f5c47d;
+    clip-path: polygon(50% 0,100% 100%,0 100%);
+    animation: llenarArena 6s linear forwards;
+    animation-delay: 1.5s;
+}
+
+@keyframes vaciarArena {
+    to { height: 0; opacity: .2; }
+}
+
+@keyframes llenarArena {
+    to { height: 25px; }
+}
+
+.grano {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffe2a5;
+    border-radius: 50%;
+    left: 46px;
+    top: 53px;
+    box-shadow: 0 0 7px #ffcf83;
+    animation: caerGrano 1s linear infinite;
+    animation-delay: 1.5s;
+}
+
+@keyframes caerGrano {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(28px); opacity: 0; }
+}
+
+/* PARTÍCULAS DORADAS */
+
+#particulas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.particula {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ffe0a0;
+    box-shadow: 0 0 10px 2px rgba(255,190,110,.7);
+    animation: flotarParticula linear infinite;
+}
+
+@keyframes flotarParticula {
+    0% {
+        transform: translateY(30px) scale(.5);
+        opacity: 0;
+    }
+    20% { opacity: .9; }
+    80% { opacity: .7; }
+    100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* SILUETAS */
+
+.pareja {
+    position: absolute;
+    width: 180px;
+    height: 165px;
+    bottom: 13%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    opacity: 0;
+    animation: parejaAparece 2.5s ease forwards;
+    animation-delay: 9s;
+}
+
+@keyframes parejaAparece {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.persona {
+    position: absolute;
+    bottom: 0;
+    width: 50px;
+    height: 115px;
+    background: #11131f;
+    border-radius: 25px 25px 5px 5px;
+    filter: drop-shadow(0 0 8px rgba(255,180,126,.2));
+}
+
+.persona.izquierda {
+    left: 33px;
+    transform: rotate(-5deg);
+}
+
+.persona.derecha {
+    right: 33px;
+    transform: rotate(5deg);
+}
+
+.cabeza {
+    position: absolute;
+    width: 33px;
+    height: 39px;
+    border-radius: 50%;
+    top: -29px;
+    left: 8px;
+    background: #11131f;
+}
+
+.cabello {
+    position: absolute;
+    width: 39px;
+    height: 45px;
+    top: -33px;
+    left: 5px;
+    background: #11131f;
+    border-radius: 50% 50% 35% 35%;
+}
+
+.persona.derecha .cabello {
+    height: 52px;
+    border-radius: 50% 50% 45% 45%;
+}
+
+.brazo {
+    position: absolute;
+    width: 14px;
+    height: 74px;
+    background: #11131f;
+    border-radius: 10px;
+    top: 15px;
+}
+
+.izquierda .brazo {
+    right: -5px;
+    transform: rotate(-35deg);
+    transform-origin: top;
+}
+
+.derecha .brazo {
+    left: -5px;
+    transform: rotate(35deg);
+    transform-origin: top;
+}
+
+.manos {
+    position: absolute;
+    width: 25px;
+    height: 13px;
+    background: #11131f;
+    border-radius: 20px;
+    bottom: 44px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* INFINITO */
+
+.infinito {
+    position: absolute;
+    width: 170px;
+    height: 75px;
+    left: 50%;
+    top: 43%;
+    transform: translate(-50%,-50%) scale(.3);
+    opacity: 0;
+    z-index: 11;
+    animation: infinitoAparece 3s ease forwards;
+    animation-delay: 12s;
+    filter: drop-shadow(0 0 12px #ffd18a);
+}
+
+@keyframes infinitoAparece {
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.3);
+    }
+    60% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1.15);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1);
+    }
+}
+
+.infinito svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.infinito path {
+    fill: none;
+    stroke: #ffdfa5;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    animation: dibujarInfinito 3s ease forwards;
+    animation-delay: 12s;
+}
+
+@keyframes dibujarInfinito {
+    to { stroke-dashoffset: 0; }
+}
+
+/* TEXTO */
+
+.frase {
+    position: absolute;
+    z-index: 15;
+    top: 65%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    text-align: center;
+    color: #ffe4bd;
+    text-shadow: 0 0 15px rgba(255,190,135,.6);
+    letter-spacing: 1.5px;
+    font-size: clamp(19px, 3vw, 28px);
+    line-height: 1.8;
+}
+
+.linea {
+    opacity: 0;
+    animation: texto 2.5s ease forwards;
+}
+
+.linea:nth-child(1) { animation-delay: 2s; }
+.linea:nth-child(2) { animation-delay: 7s; }
+.linea:nth-child(3) { animation-delay: 11s; }
+
+@keyframes texto {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+/* BRILLOS DEL FINAL */
+
+.destello {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff0c4;
+    box-shadow: 0 0 15px 5px rgba(255,207,140,.7);
+    z-index: 12;
+    opacity: 0;
+    animation: destello 3s ease-in-out infinite;
+    animation-delay: 13s;
+}
+
+@keyframes destello {
+    0%,100% { opacity: 0; transform: scale(.4); }
+    50% { opacity: 1; transform: scale(1.6); }
+}
+
+/* BOTÓN VOLVER A COMENZAR */
+
+.boton-continuar {
+    position: fixed;
+    right: 25px;
+    bottom: 35px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 13px 25px;
+    color: #ffe4bd;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,220,170,.8);
+    border-radius: 30px;
+    background: rgba(28,22,32,.8);
+    box-shadow:
+        0 0 15px rgba(255,190,135,.2),
+        inset 0 0 12px rgba(255,210,160,.08);
+    opacity: 1;
+    visibility: visible;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+}
+
+.boton-continuar:hover {
+    background: rgba(75,48,53,.95);
+    box-shadow:
+        0 0 22px rgba(255,190,135,.45),
+        inset 0 0 12px rgba(255,210,160,.12);
+    transform: translateY(-3px);
+}
+
+.boton-continuar:active {
+    transform: scale(.96);
+}
+
+/* ADAPTACIÓN PARA TELÉFONOS */
+
+@media(max-width:600px) {
+    .relojArena {
+        top: 7%;
+        transform: translateX(-50%) scale(.8);
+    }
+
+    .sol {
+        width: 110px;
+        height: 110px;
+        bottom: 21%;
+    }
+
+    .casa {
+        transform: translateX(-50%) scale(.75);
+        bottom: 19%;
+    }
+
+    .pareja {
+        transform: translateX(-50%) scale(.8);
+        bottom: 11%;
+    }
+
+    .infinito {
+        width: 135px;
+        top: 42%;
+    }
+
+    .frase {
+        top: 62%;
+        width: 92%;
+        font-size: clamp(16px, 4.5vw, 19px);
+        line-height: 1.7;
+        letter-spacing: .8px;
+    }
+
+    .resplandor {
+        width: 130vw;
+        height: 130vw;
+        bottom: -75vw;
+    }
+
+    .montanas {
+        height: 32%;
+    }
+
+    .montanas2 {
+        height: 23%;
+    }
+
+    .boton-continuar {
+        right: 14px;
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        min-height: 44px;
+        padding: 11px 19px;
+        font-size: 13px;
+        letter-spacing: .7px;
+    }
+}
+
+/* TELÉFONOS PEQUEÑOS */
+
+@media(max-width:380px) {
+    .relojArena {
+        top: 5%;
+        transform: translateX(-50%) scale(.7);
+    }
+
+    .sol {
+        width: 95px;
+        height: 95px;
+    }
+
+    .pareja {
+        transform: translateX(-50%) scale(.7);
+    }
+
+    .infinito {
+        width: 115px;
+        top: 40%;
+    }
+
+    .frase {
+        top: 60%;
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .boton-continuar {
+        right: 10px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+}
+
+/* PANTALLAS BAJAS */
+
+@media(max-height:650px) {
+    .relojArena {
+        top: 4%;
+        transform: translateX(-50%) scale(.7);
+    }
+
+    .sol {
+        width: 100px;
+        height: 100px;
+    }
+
+    .casa {
+        transform: translateX(-50%) scale(.7);
+    }
+
+    .pareja {
+        transform: translateX(-50%) scale(.7);
+        bottom: 9%;
+    }
+
+    .infinito {
+        top: 39%;
+        width: 125px;
+    }
+
+    .frase {
+        top: 57%;
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .boton-continuar {
+        bottom: 12px;
+        right: 15px;
+    }
+}
+
+/* TELÉFONOS EN HORIZONTAL */
+
+@media(max-height:500px) and (orientation:landscape) {
+    .relojArena {
+        left: 18%;
+        top: 8%;
+        transform: scale(.58);
+        transform-origin: top center;
+    }
+
+    .sol {
+        width: 85px;
+        height: 85px;
+        left: 50%;
+        bottom: 15%;
+    }
+
+    .casa {
+        left: 75%;
+        bottom: 13%;
+        transform: translateX(-50%) scale(.6);
+    }
+
+    .pareja {
+        left: 50%;
+        bottom: 4%;
+        transform: translateX(-50%) scale(.58);
+    }
+
+    .infinito {
+        left: 50%;
+        top: 40%;
+        width: 100px;
+        height: 50px;
+    }
+
+    .frase {
+        top: 53%;
+        font-size: 15px;
+        line-height: 1.35;
+    }
+
+    .boton-continuar {
+        right: 12px;
+        bottom: 8px;
+        min-height: 38px;
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media(prefers-reduced-motion: reduce) {
+    .boton-continuar {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="escena">
+
+    <div class="resplandor"></div>
+
+    <div id="estrellas"></div>
+
+    <div class="sol"></div>
+
+    <div class="montanas"></div>
+    <div class="montanas2"></div>
+    <div class="suelo"></div>
+    <div class="brilloSuelo"></div>
+
+    <!-- RELOJ DE ARENA -->
+
+    <div class="relojArena">
+        <div class="cristal">
+            <div class="marco arriba"></div>
+            <div class="marco abajo"></div>
+            <div class="copa arriba"></div>
+            <div class="copa abajo"></div>
+            <div class="arenaSuperior"></div>
+            <div class="arenaInferior"></div>
+            <div class="grano"></div>
+        </div>
+    </div>
+
+    <!-- CASA DEL FUTURO -->
+
+    <div class="casa">
+        <div class="techo"></div>
+        <div class="pared">
+            <div class="ventana"></div>
+            <div class="ventana2"></div>
+            <div class="puerta"></div>
+        </div>
+    </div>
+
+    <!-- DOS PERSONAS CAMINANDO JUNTAS -->
+
+    <div class="pareja">
+        <div class="persona izquierda">
+            <div class="cabello"></div>
+            <div class="cabeza"></div>
+            <div class="brazo"></div>
+        </div>
+
+        <div class="persona derecha">
+            <div class="cabello"></div>
+            <div class="cabeza"></div>
+            <div class="brazo"></div>
+        </div>
+
+        <div class="manos"></div>
+    </div>
+
+    <!-- INFINITO DORADO -->
+
+    <div class="infinito">
+        <svg viewBox="0 0 200 100">
+            <path d="
+                M100 50
+                C75 12 42 10 25 35
+                C0 70 40 94 70 75
+                C91 61 109 39 130 25
+                C160 5 198 35 175 65
+                C155 95 120 88 100 50
+                C80 12 45 10 25 35
+            "/>
+        </svg>
+    </div>
+
+    <div class="frase">
+        <div class="linea">Este es un vínculo sin eras</div>
+        <div class="linea">Nuestro futuro</div>
+        <div class="linea">Vivimos a diario</div>
+    </div>
+
+    <div id="particulas"></div>
+
+    <div class="destello" style="left:35%;top:40%"></div>
+    <div class="destello" style="left:65%;top:48%;animation-delay:14s"></div>
+    <div class="destello" style="left:50%;top:32%;animation-delay:15s"></div>
+
+</div>
+
+<!-- BOTÓN FUERA DE LA ESCENA PARA QUE SIEMPRE SEA VISIBLE -->
+
+<a href="index.html" class="boton-continuar">
+    Volver a comenzar ↻
+</a>
+
+<script>
+
+/* ESTRELLAS DEL CIELO */
+
+const estrellas = document.getElementById("estrellas");
+
+for(let i = 0; i < 90; i++) {
+    const estrella = document.createElement("div");
+    estrella.className = "estrella";
+
+    estrella.style.left = Math.random() * 100 + "%";
+    estrella.style.top = Math.random() * 75 + "%";
+    estrella.style.animationDelay = Math.random() * 4 + "s";
+    estrella.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+
+    const tamaño = 1 + Math.random() * 2;
+    estrella.style.width = tamaño + "px";
+    estrella.style.height = tamaño + "px";
+
+    estrellas.appendChild(estrella);
+}
+
+/* PARTÍCULAS DORADAS */
+
+const particulas = document.getElementById("particulas");
+
+for(let i = 0; i < 65; i++) {
+    const p = document.createElement("div");
+    p.className = "particula";
+
+    p.style.left = Math.random() * 100 + "%";
+    p.style.top = (50 + Math.random() * 70) + "%";
+    p.style.animationDuration = (8 + Math.random() * 12) + "s";
+    p.style.animationDelay = Math.random() * 12 + "s";
+
+    const tamaño = 2 + Math.random() * 3;
+    p.style.width = tamaño + "px";
+    p.style.height = tamaño + "px";
+
+    particulas.appendChild(p);
+}
+
+/* AL FINAL, EL CIELO SE LLENA DE LUZ */
+
+setTimeout(() => {
+    document.querySelectorAll(".estrella").forEach(e => {
+        e.style.transition = "opacity 3s";
+        e.style.opacity = ".25";
+    });
+}, 12000);
+
+</script>
+
+</body>
+</html>
