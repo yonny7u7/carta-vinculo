@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080707">
+<title>Un vínculo sin eras</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #080707;
+    color: white;
+    font-family: Georgia, serif;
+}
+
+.escena {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 48%, #382018 0%, #1b100e 38%, #080707 80%);
+}
+
+.resplandor {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(194,112,56,.15), transparent 70%);
+    filter: blur(25px);
+    animation: respirar 6s ease-in-out infinite alternate;
+}
+
+@keyframes respirar {
+    from { opacity: .4; transform: translate(-50%,-50%) scale(.85); }
+    to { opacity: 1; transform: translate(-50%,-50%) scale(1.2); }
+}
+
+/* POLVO DORADO */
+
+#polvo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particula {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffd89b;
+    box-shadow: 0 0 9px 2px rgba(255,190,105,.65);
+    animation: flotar linear infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(20px); opacity: 0; }
+    15% { opacity: .9; }
+    85% { opacity: .6; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* RELOJ */
+
+.reloj {
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid #a8794b;
+    border-radius: 50%;
+    background: radial-gradient(circle, #4c3020, #160e0b 75%);
+    box-shadow:
+        0 0 20px rgba(218,155,91,.3),
+        inset 0 0 15px rgba(0,0,0,.9);
+    z-index: 4;
+    animation: aparecer 2s ease both;
+}
+
+.reloj::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(255,207,143,.5);
+    border-radius: 50%;
+}
+
+.numero {
+    position: absolute;
+    color: #e6bd87;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.n12 { top: 9px; left: 50%; transform: translateX(-50%); }
+.n3 { right: 10px; top: 50%; transform: translateY(-50%); }
+.n6 { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.n9 { left: 10px; top: 50%; transform: translateY(-50%); }
+
+.centro-reloj {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffdaa1;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 3;
+}
+
+.manecilla {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: bottom center;
+    border-radius: 5px;
+    z-index: 2;
+}
+
+.hora {
+    height: 32px;
+    width: 4px;
+    background: #e8c28f;
+    transform: translateX(-50%) rotate(35deg);
+    animation: girarHora 60s linear infinite;
+}
+
+.minuto {
+    height: 43px;
+    width: 2px;
+    background: #fff0ce;
+    transform: translateX(-50%) rotate(120deg);
+    animation: girarMinuto 12s linear infinite;
+}
+
+@keyframes girarHora {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to { transform: translateX(-50%) rotate(360deg); }
+}
+
+@keyframes girarMinuto {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* FOTOGRAFÍAS */
+
+.recuerdos {
+    position: absolute;
+    width: 155px;
+    height: 175px;
+    padding: 9px 9px 28px;
+    background: #e8ddc9;
+    box-shadow: 0 8px 30px rgba(0,0,0,.65);
+    z-index: 3;
+    opacity: 0;
+    animation: fotoAparece 1.8s ease forwards;
+}
+
+.foto1 { left: 13%; top: 34%; transform: rotate(-9deg); animation-delay: .8s; }
+.foto2 { right: 13%; top: 32%; transform: rotate(8deg); animation-delay: 1.3s; }
+.foto3 { left: 20%; bottom: 8%; transform: rotate(7deg); animation-delay: 1.8s; }
+.foto4 { right: 20%; bottom: 9%; transform: rotate(-7deg); animation-delay: 2.3s; }
+
+@keyframes fotoAparece {
+    from { opacity: 0; filter: blur(5px); }
+    to { opacity: 1; filter: blur(0); }
+}
+
+.imagen {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    background: #49352a;
+}
+
+.paisaje {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.paisaje1 {
+    background: linear-gradient(#e4a978 0%, #b76d4d 45%, #47352d 100%);
+}
+.paisaje2 {
+    background: linear-gradient(#9c9b9a, #d5b58f 55%, #51483e);
+}
+.paisaje3 {
+    background: linear-gradient(#d99b71, #865d4e 55%, #302a2a);
+}
+.paisaje4 {
+    background: linear-gradient(#777b85, #c69c7b 60%, #403b3a);
+}
+
+.sol {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #f8d3a0;
+    left: 50%;
+    top: 25%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 22px #ffcc91;
+}
+
+.montana {
+    position: absolute;
+    bottom: -15px;
+    width: 120%;
+    height: 70%;
+    left: -10%;
+    background: #44332e;
+    clip-path: polygon(0 100%, 25% 20%, 45% 70%, 68% 10%, 100% 100%);
+}
+
+.arbol {
+    position: absolute;
+    bottom: 0;
+    width: 15px;
+    height: 60px;
+    background: #30251f;
+    left: 25%;
+}
+
+.arbol::before {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 55px;
+    background: #29352b;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    left: -15px;
+    top: -35px;
+}
+
+.agua {
+    position: absolute;
+    width: 100%;
+    height: 35%;
+    bottom: 0;
+    background: linear-gradient(#b47e68, #493d39);
+}
+
+/* HILOS DORADOS */
+
+#conexiones {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.hilo {
+    fill: none;
+    stroke: #e9b86f;
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 5px #d99b4d);
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: dibujarHilo 3s ease forwards;
+    animation-delay: 2.8s;
+}
+
+.hilo-brillo {
+    fill: none;
+    stroke: rgba(255,231,179,.9);
+    stroke-width: .8;
+    stroke-linecap: round;
+    stroke-dasharray: 8 13;
+    animation: recorrer 5s linear infinite;
+    filter: drop-shadow(0 0 5px #ffcf82);
+}
+
+@keyframes dibujarHilo {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes recorrer {
+    to { stroke-dashoffset: -100; }
+}
+
+.punto-hilo {
+    fill: #ffe0a2;
+    filter: drop-shadow(0 0 6px #ffbd64);
+}
+
+/* LABIOS */
+
+.labios {
+    position: absolute;
+    width: 190px;
+    height: 110px;
+    left: 50%;
+    top: 51%;
+    transform: translate(-50%,-50%);
+    z-index: 7;
+    filter: drop-shadow(0 0 15px rgba(255,91,127,.5));
+    animation: labiosFlotan 5s ease-in-out infinite;
+}
+
+@keyframes labiosFlotan {
+    0%,100% { transform: translate(-50%,-50%) scale(1); }
+    50% { transform: translate(-50%,-53%) scale(1.04); }
+}
+
+.labios svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.labio-contorno {
+    fill: url(#labioColor);
+    stroke: #ff9caf;
+    stroke-width: 2;
+}
+
+.brillo-labio {
+    fill: none;
+    stroke: rgba(255,225,231,.85);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* FRASE */
+
+.frase {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    z-index: 10;
+    color: #f6d8b0;
+    font-size: clamp(19px, 3vw, 28px);
+    line-height: 1.65;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px rgba(255,183,113,.55);
+}
+
+.linea {
+    opacity: 0;
+    animation: textoAparece 2s ease forwards;
+}
+
+.linea:nth-child(1) { animation-delay: 4s; }
+.linea:nth-child(2) { animation-delay: 6s; }
+.linea:nth-child(3) { animation-delay: 8s; }
+
+@keyframes textoAparece {
+    from { opacity: 0; transform: translateY(12px); filter: blur(5px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; filter: blur(5px); }
+    to { opacity: 1; filter: blur(0); }
+}
+
+/* BOTÓN DE NAVEGACIÓN */
+
+.boton-continuar {
+    position: fixed;
+    right: 25px;
+    bottom: 30px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 13px 25px;
+    color: #f6d8b0;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    border: 1px solid rgba(230, 184, 125, .7);
+    border-radius: 30px;
+    background: rgba(48, 28, 19, .92);
+    box-shadow: 0 0 18px rgba(218, 155, 91, .22);
+    opacity: 1;
+    visibility: visible;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+.boton-continuar:hover {
+    background: rgba(91, 48, 31, .96);
+    box-shadow: 0 0 24px rgba(255, 190, 105, .38);
+    transform: translateY(-3px);
+}
+
+.boton-continuar:active {
+    transform: scale(.96);
+}
+
+/* RESPONSIVE PARA CELULARES */
+
+@media (max-width: 600px) {
+    .resplandor {
+        width: 110vw;
+        height: 110vw;
+    }
+
+    .reloj {
+        width: 95px;
+        height: 95px;
+        top: 5%;
+    }
+
+    .numero {
+        font-size: 10px;
+    }
+
+    .n12 { top: 7px; }
+    .n3 { right: 7px; }
+    .n6 { bottom: 6px; }
+    .n9 { left: 7px; }
+
+    .hora {
+        height: 25px;
+    }
+
+    .minuto {
+        height: 32px;
+    }
+
+    .recuerdos {
+        width: clamp(88px, 27vw, 115px);
+        height: clamp(108px, 31vw, 135px);
+        padding: 6px 6px 20px;
+    }
+
+    .foto1 { left: 4%; top: 29%; }
+    .foto2 { right: 4%; top: 29%; }
+    .foto3 { left: 5%; bottom: 18%; }
+    .foto4 { right: 5%; bottom: 18%; }
+
+    .labios {
+        width: clamp(115px, 38vw, 150px);
+        height: auto;
+        aspect-ratio: 190 / 110;
+        top: 51%;
+    }
+
+    .frase {
+        width: 94%;
+        bottom: calc(4% + env(safe-area-inset-bottom));
+        font-size: clamp(16px, 4.5vw, 21px);
+        line-height: 1.55;
+        letter-spacing: .3px;
+    }
+
+    .boton-continuar {
+        right: 14px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        min-height: 44px;
+        padding: 11px 19px;
+        font-size: 14px;
+        background: rgba(48, 28, 19, .97);
+    }
+}
+
+/* TELÉFONOS PEQUEÑOS */
+
+@media (max-width: 380px) {
+    .recuerdos {
+        width: 92px;
+        height: 112px;
+        padding: 5px 5px 18px;
+    }
+
+    .foto1 { left: 3%; top: 28%; }
+    .foto2 { right: 3%; top: 28%; }
+    .foto3 { left: 4%; bottom: 19%; }
+    .foto4 { right: 4%; bottom: 19%; }
+
+    .labios {
+        width: 115px;
+    }
+
+    .frase {
+        font-size: 16px;
+        bottom: calc(4% + env(safe-area-inset-bottom));
+    }
+}
+
+/* PANTALLAS BAJAS */
+
+@media (max-height: 650px) {
+    .reloj {
+        top: 3%;
+        transform: translateX(-50%) scale(.85);
+    }
+
+    .foto1, .foto2 {
+        top: 27%;
+    }
+
+    .foto3, .foto4 {
+        bottom: 15%;
+    }
+
+    .frase {
+        bottom: 2%;
+        line-height: 1.4;
+    }
+}
+
+/* CELULARES EN HORIZONTAL */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .reloj {
+        width: 78px;
+        height: 78px;
+        top: 3%;
+        transform: translateX(-50%) scale(.85);
+    }
+
+    .recuerdos {
+        width: 95px;
+        height: 108px;
+        padding: 5px 5px 17px;
+    }
+
+    .foto1 { left: 7%; top: 24%; }
+    .foto2 { right: 7%; top: 24%; }
+    .foto3 { left: 24%; bottom: 5%; }
+    .foto4 { right: 24%; bottom: 5%; }
+
+    .labios {
+        width: 115px;
+        height: 67px;
+        top: 49%;
+    }
+
+    .frase {
+        width: 48%;
+        left: 50%;
+        bottom: 2%;
+        font-size: 15px;
+        line-height: 1.35;
+    }
+
+    .boton-continuar {
+        right: 12px;
+        bottom: 10px;
+        min-height: 38px;
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="escena" id="escena">
+
+    <div class="resplandor"></div>
+    <div id="polvo"></div>
+
+    <div class="reloj">
+        <span class="numero n12">XII</span>
+        <span class="numero n3">III</span>
+        <span class="numero n6">VI</span>
+        <span class="numero n9">IX</span>
+        <div class="manecilla hora"></div>
+        <div class="manecilla minuto"></div>
+        <div class="centro-reloj"></div>
+    </div>
+
+    <!-- FOTOGRAFÍAS -->
+
+    <div class="recuerdos foto1">
+        <div class="imagen">
+            <div class="paisaje paisaje1">
+                <div class="sol"></div>
+                <div class="montana"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="recuerdos foto2">
+        <div class="imagen">
+            <div class="paisaje paisaje2">
+                <div class="sol"></div>
+                <div class="montana"></div>
+                <div class="agua"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="recuerdos foto3">
+        <div class="imagen">
+            <div class="paisaje paisaje3">
+                <div class="sol"></div>
+                <div class="montana"></div>
+                <div class="arbol"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="recuerdos foto4">
+        <div class="imagen">
+            <div class="paisaje paisaje4">
+                <div class="sol"></div>
+                <div class="montana"></div>
+                <div class="agua"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOS HILOS SE DIBUJAN CON COORDENADAS REALES -->
+
+    <svg id="conexiones">
+        <defs>
+            <filter id="resplandorHilo">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+        </defs>
+        <g id="grupoHilos"></g>
+    </svg>
+
+    <!-- LABIOS -->
+
+    <div class="labios" id="labios">
+        <svg viewBox="0 0 200 110">
+            <defs>
+                <linearGradient id="labioColor" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffb0bd"/>
+                    <stop offset="35%" stop-color="#f45f83"/>
+                    <stop offset="70%" stop-color="#d93668"/>
+                    <stop offset="100%" stop-color="#9e234d"/>
+                </linearGradient>
+            </defs>
+
+            <path class="labio-contorno"
+                d="M12 53
+                C35 48 49 22 75 25
+                C88 25 94 34 100 36
+                C108 32 117 24 132 25
+                C155 25 170 47 188 53
+                C166 65 151 87 126 91
+                C110 94 104 85 100 82
+                C94 86 86 94 71 91
+                C46 87 29 65 12 53Z"/>
+
+            <path d="M13 53
+                C43 51 65 49 100 57
+                C134 49 162 51 187 53
+                C158 67 131 70 100 66
+                C68 70 40 66 13 53Z"
+                fill="#8d1d48" opacity=".85"/>
+
+            <path class="brillo-labio"
+                d="M44 47 C58 34 72 31 84 36"/>
+
+            <path class="brillo-labio"
+                d="M119 36 C133 30 146 37 155 46"/>
+        </svg>
+    </div>
+
+    <div class="frase">
+        <div class="linea">Este es un vínculo sin eras</div>
+        <div class="linea">En nuestros labios</div>
+        <div class="linea">Vive nuestro pasado</div>
+    </div>
+
+</div>
+
+<!-- BOTÓN FUERA DE LA ESCENA PARA QUE SIEMPRE SEA VISIBLE -->
+<a href="hoja 8.html" class="boton-continuar">Continuar →</a>
+
+<script>
+/* PARTÍCULAS DORADAS */
+
+const polvo = document.getElementById("polvo");
+
+for (let i = 0; i < 55; i++) {
+    const p = document.createElement("div");
+    p.className = "particula";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.top = (Math.random() * 100 + 100) + "%";
+    p.style.animationDuration = (7 + Math.random() * 12) + "s";
+    p.style.animationDelay = (Math.random() * 10) + "s";
+    p.style.opacity = .3 + Math.random() * .7;
+    const size = 1 + Math.random() * 3;
+    p.style.width = size + "px";
+    p.style.height = size + "px";
+    polvo.appendChild(p);
+}
+
+/* CONEXIONES EXACTAS ENTRE CADA FOTO Y LOS LABIOS */
+
+const escena = document.getElementById("escena");
+const svg = document.getElementById("conexiones");
+const grupo = document.getElementById("grupoHilos");
+const labios = document.getElementById("labios");
+
+const fotos = [
+    document.querySelector(".foto1"),
+    document.querySelector(".foto2"),
+    document.querySelector(".foto3"),
+    document.querySelector(".foto4")
+];
+
+function puntoRelativo(x, y, base) {
+    return {
+        x: x - base.left,
+        y: y - base.top
+    };
+}
+
+function dibujarConexiones() {
+    const base = escena.getBoundingClientRect();
+    const boca = labios.getBoundingClientRect();
+
+    svg.setAttribute("viewBox", `0 0 ${base.width} ${base.height}`);
+    svg.setAttribute("width", base.width);
+    svg.setAttribute("height", base.height);
+
+    const destino = {
+        x: boca.left + boca.width / 2 - base.left,
+        y: boca.top + boca.height / 2 - base.top
+    };
+
+    grupo.innerHTML = "";
+
+    fotos.forEach((foto, indice) => {
+        const r = foto.getBoundingClientRect();
+
+        const centroX = r.left + r.width / 2;
+        const centroY = r.top + r.height / 2;
+
+        const dx = destino.x + base.left - centroX;
+        const dy = destino.y + base.top - centroY;
+
+        const escala = Math.min(
+            (r.width / 2) / Math.max(Math.abs(dx), 1),
+            (r.height / 2) / Math.max(Math.abs(dy), 1)
+        );
+
+        const salidaX = centroX + dx * escala;
+        const salidaY = centroY + dy * escala;
+
+        const inicio = puntoRelativo(salidaX, salidaY, base);
+
+        const radioX = boca.width * .49;
+        const radioY = boca.height * .47;
+
+        const angulo = Math.atan2(
+            inicio.y - destino.y,
+            inicio.x - destino.x
+        );
+
+        const llegada = {
+            x: destino.x + Math.cos(angulo) * radioX,
+            y: destino.y + Math.sin(angulo) * radioY
+        };
+
+        const mitadX = (inicio.x + llegada.x) / 2;
+        const mitadY = (inicio.y + llegada.y) / 2;
+
+        const curvatura = indice % 2 === 0 ? -35 : 35;
+
+        const cx = mitadX + curvatura * Math.sin(angulo);
+        const cy = mitadY - curvatura * Math.cos(angulo);
+
+        const d = `M ${inicio.x} ${inicio.y} Q ${cx} ${cy} ${llegada.x} ${llegada.y}`;
+
+        const hilo = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        hilo.setAttribute("d", d);
+        hilo.setAttribute("class", "hilo");
+        hilo.style.animationDelay = (2.5 + indice * .25) + "s";
+        grupo.appendChild(hilo);
+
+        const brillo = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        brillo.setAttribute("d", d);
+        brillo.setAttribute("class", "hilo-brillo");
+        grupo.appendChild(brillo);
+
+        const punto = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        punto.setAttribute("cx", inicio.x);
+        punto.setAttribute("cy", inicio.y);
+        punto.setAttribute("r", "3.5");
+        punto.setAttribute("class", "punto-hilo");
+        grupo.appendChild(punto);
+    });
+}
+
+function actualizarEscena() {
+    dibujarConexiones();
+}
+
+window.addEventListener("load", () => {
+    actualizarEscena();
+    setTimeout(actualizarEscena, 300);
+    setTimeout(actualizarEscena, 1200);
+});
+
+window.addEventListener("resize", actualizarEscena);
+
+setInterval(actualizarEscena, 250);
+
+</script>
+</body>
+</html>
